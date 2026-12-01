@@ -377,4 +377,5 @@ fi
 
 docker pull ${e2e_engine_image}
 docker run ${docker_run_options} --init --privileged --rm -w /workdir -v /dev/shm:/dev/shm -v ${workdir}/:/workdir/ \
+  -e GOHARBOR_USERNAME -e GOHARBOR_PASSWORD \
   ${e2e_engine_image} bash /workdir/_run_test_case.sh
